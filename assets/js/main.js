@@ -78,7 +78,7 @@ if(repeatForm){
     const repeatField=repeatForm.elements.repeat;
     const eligible=Number(eligibleField.value);
     const repeat=Number(repeatField.value);
-    if(!Number.isSafeInteger(eligible)||eligible<1||!Number.isSafeInteger(repeat)||repeat<0){
+    if(eligibleField.value.trim()===""||repeatField.value.trim()===""||!Number.isSafeInteger(eligible)||eligible<1||!Number.isSafeInteger(repeat)||repeat<0){
       if(calcFeedback)calcFeedback.textContent="Enter whole numbers. Eligible customers must be at least 1; repeat customers cannot be negative.";
       return;
     }
