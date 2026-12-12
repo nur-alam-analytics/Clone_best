@@ -145,6 +145,23 @@
       </div>
     </section>
 
+    <section class="rate-calculator" aria-labelledby="rate-calc-title">
+      <div class="calc-heading"><p>FREE MINI TOOL / CUSTOMER ECONOMICS</p><h2 id="rate-calc-title">Calculate your<br><em>repeat purchase rate.</em></h2><span>01 / A DEFINITION-FIRST CALCULATION</span></div>
+      <div class="calc-workspace">
+        <p>Enter customers who made at least one paid purchase in a defined acquisition cohort, then the number who made a second paid purchase within the same observation window.</p>
+        <form id="repeat-rate-form" novalidate>
+          <label for="eligible-customers">Eligible customers <small>Full observation window available</small></label>
+          <input id="eligible-customers" name="eligible" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 1,000" required>
+          <label for="repeat-customers">Customers who purchased again <small>Distinct customers, not repeat orders</small></label>
+          <input id="repeat-customers" name="repeat" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 359" required>
+          <div class="calc-actions"><button type="submit">Calculate repeat rate ↗</button><button type="reset" class="calc-reset">Reset</button></div>
+          <p class="calc-feedback" id="calc-feedback" role="status" aria-live="polite">Your calculation stays in this browser; no data is sent.</p>
+        </form>
+        <div class="calc-output" aria-live="polite" aria-atomic="true"><span>YOUR REPEAT PURCHASE RATE</span><strong id="calc-result">—</strong><p id="calc-interpretation">Enter your cohort counts to calculate the rate.</p></div>
+        <p class="calc-caveat">Formula: distinct eligible customers with a second paid purchase ÷ all eligible customers × 100. Exclude customers who have not yet had the full observation window. This simple rate does not measure incremental lift, profit or customer lifetime value.</p>
+      </div>
+    </section>
+
     <section class="proof-strip" aria-label="Professional background and analytical approach">
       <div class="proof-intro"><span>THE FOUNDATION</span><p>Commercial experience.<br>Evidence-led analysis.</p></div>
       <div class="proof-item"><span class="proof-index">01 / FINANCE</span><strong>BRAC Bank PLC</strong><p>Professional experience in financial analysis.</p></div>
