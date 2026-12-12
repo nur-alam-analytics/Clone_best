@@ -210,3 +210,49 @@
   .proof-intro p{margin-top:9px}
   .proof-item strong{margin:9px 0 5px}
 }
+
+
+/* Selected work — one lead case study, then a clear supporting-study grid */
+.work .section-heading{margin-bottom:34px}
+.work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.work-card{min-width:0;padding:14px;display:flex;flex-direction:column}
+.work-feature{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  grid-template-rows:auto auto auto 1fr auto;
+  column-gap:clamp(20px,3vw,42px);
+  align-items:start;
+  padding:16px;
+}
+.work-feature .work-art{grid-column:1;grid-row:1/6;height:100%;min-height:300px}
+.work-feature .work-meta{grid-column:2;grid-row:1;margin:5px 2px 12px}
+.work-feature h3{grid-column:2;grid-row:2;font-size:clamp(27px,3vw,40px);max-width:520px;margin-bottom:13px}
+.work-feature p{grid-column:2;grid-row:3;font-size:12px;line-height:1.85;max-width:460px;margin-bottom:16px}
+.work-feature .work-method{grid-column:2;grid-row:4;align-self:end}
+.work-feature .work-link{grid-column:2;grid-row:5;padding-top:20px}
+.work-method{
+  display:block;
+  border-top:1px solid #30372e;
+  padding:12px 2px 0;
+  margin:0 2px 14px;
+  color:#b8c3aa;
+  font:8px/1.7 var(--mono);
+  letter-spacing:.035em;
+}
+.work-card:not(.work-feature) .work-method{margin-top:auto}
+.work-card:not(.work-feature) .work-link{padding-top:2px}
+.work-card:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+.work-card:hover .work-art{border-color:#596b35}
+.work-art{transition:filter .2s,border-color .2s}
+.work-card:hover .work-art{filter:brightness(1.12)}
+@media(max-width:760px){
+  .work-grid{grid-template-columns:1fr}
+  .work-feature{grid-column:auto;display:flex;flex-direction:column;gap:0}
+  .work-feature .work-art{width:100%;height:210px;min-height:210px}
+  .work-feature .work-meta{width:100%;margin:16px 2px 8px}
+  .work-feature h3{font-size:25px;margin-bottom:9px}
+  .work-feature p{font-size:12px;margin-bottom:12px}
+  .work-feature .work-method{width:100%;margin-top:0}
+  .work-feature .work-link{padding-top:2px}
+}
