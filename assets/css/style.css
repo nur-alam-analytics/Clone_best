@@ -983,3 +983,50 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
  html{scroll-behavior:auto}
  .evidence-card,.work-card,.insight-grid>a,.nav-cta,.button-lime{transition:none}
 }
+
+
+/* Signature chart language: editorial data graphics, custom to Nuralam Analytics */
+.work-art{display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px 16px;isolation:isolate}
+.work-art>span:first-child{position:relative;z-index:2;color:#b9d5cc;font:8px var(--mono);letter-spacing:.12em}
+.work-art .art-note{position:relative;z-index:2;color:#9eb4b5;font:7px var(--mono);letter-spacing:.11em}
+.work-art>svg{width:100%;height:auto;max-height:148px;overflow:visible}
+.viz-grid path{fill:none;stroke:rgba(207,224,216,.14);stroke-width:1;stroke-dasharray:2 5}
+.cohort-matrix rect{fill:#65bba8;stroke:#172e40;stroke-width:2}
+.cohort-matrix rect:nth-child(3n){fill:#d59a69}
+.cohort-matrix rect:nth-child(4n){opacity:.48}
+.work-line{fill:none;stroke:#79d5c1;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.work-fill{fill:url(#none);fill:#45b8a5;opacity:.13}
+.viz-point,.viz-points circle{fill:#e7ad7c;stroke:#172e40;stroke-width:2}
+.viz-label{fill:#9fb9b7;font:7px var(--mono);letter-spacing:.08em}
+.value-viz{width:100%;height:auto;max-height:145px}
+.value-bars rect{fill:#3d8e86;opacity:.82}
+.value-bars rect:nth-child(2n){fill:#d39a69}
+.value-curve{fill:none;stroke:#e7ad7c;stroke-width:2.5;stroke-linecap:round}
+.value-curve~.viz-points circle{fill:#f3d0a8}
+.work-dash{fill:none;stroke:#e7ad7c;stroke-width:2.5;stroke-dasharray:6 5;stroke-linecap:round}
+.sales-viz{width:100%;height:auto;max-height:145px}
+.sales-line{fill:none;stroke:#79d5c1;stroke-width:3;stroke-linecap:round}
+.sales-area{fill:#45b8a5;opacity:.12}
+.art-model{background:radial-gradient(ellipse at 75% 15%,#2b5759,#172e40 66%)}
+.art-retention{background:radial-gradient(ellipse at 12% 100%,#244d51,#172e40 72%)}
+.art-forecast{background:radial-gradient(ellipse at 85% 8%,#315a5e,#142b3d 72%)}
+.art-sales{background:radial-gradient(ellipse at 78% 100%,#4a4b42,#172e40 72%)}
+.work-card{position:relative}
+.work-card:focus-visible{outline:2px solid #e7ad7c;outline-offset:4px}
+.service-card .card-visual{background:linear-gradient(140deg,#183446,#102434);border-radius:2px 15px 2px 2px}
+.service-card .card-visual svg{width:100%;height:100%;max-height:160px}
+.service-card .mini-chart svg text,.service-card .mini-network svg text{fill:#a8c2bd;font:8px var(--mono);letter-spacing:.08em}
+.service-card .mini-line{stroke:#79d5c1;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.service-card .mini-area{fill:#45b8a5;opacity:.16}
+.service-card .mini-accent{fill:#e7ad7c!important}
+.service-card .network-line{stroke:#6ab9aa;stroke-width:1.5;fill:none;stroke-dasharray:3 4}
+.service-card .mini-network circle{fill:#183446;stroke:#79d5c1;stroke-width:2}
+.service-card .mini-network circle:nth-of-type(3){fill:#b9794d;stroke:#f0c29a}
+.service-card .mini-dashboard{padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.service-card .dash-row i{background:#79d5c1}
+.service-card .dash-bars b{background:linear-gradient(0deg,#286f70,#79d5c1)}
+.service-card .dash-foot{color:#a8c2bd}
+@media(max-width:680px){
+ .work-art{padding:16px 17px 13px}
+ .work-art>svg{max-height:130px}
+}
