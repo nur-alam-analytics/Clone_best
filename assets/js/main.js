@@ -64,3 +64,36 @@ labTabs.forEach(tab=>tab.addEventListener("click",()=>{
   if(labCopy)labCopy.textContent=view.copy;
   if(labContext)labContext.textContent=view.context;
 }));
+
+
+// Repeat-purchase rate calculator: client-side only, no network submission.
+const repeatForm=document.querySelector("#repeat-rate-form");
+const calcResult=document.querySelector("#calc-result");
+const calcInterpretation=document.querySelector("#calc-interpretation");
+const calcFeedback=document.querySelector("#calc-feedback");
+if(repeatForm){
+  repeatForm.addEventListener("submit",event=>{
+    event.preventDefault();
+    const eligibleField=repeatForm.elements.eligible;
+    const repeatField=repeatForm.elements.repeat;
+    const eligible=Number(eligibleField.value);
+    const repeat=Number(repeatField.value);
+    if(!Number.isSafeInteger(eligible)||eligible<1||!Number.isSafeInteger(repeat)||repeat<0){
+      if(calcFeedback)calcFeedback.textContent="Enter whole numbers. Eligible customers must be at least 1; repeat customers cannot be negative.";
+      return;
+    }
+    if(repeat>eligible){
+      if(calcFeedback)calcFeedback.textContent="Repeat customers cannot exceed the eligible customer count.";
+      return;
+    }
+    const rate=repeat/eligible*100;
+    if(calcResult)calcResult.textContent=rate.toFixed(2)+"%";
+    if(calcInterpretation)calcInterpretation.textContent=repeat+" of "+eligible.toLocaleString()+" eligible customers purchased again in the defined observation window.";
+    if(calcFeedback)calcFeedback.textContent="Calculated locally. Make sure both counts use the same cohort and observation window.";
+  });
+  repeatForm.addEventListener("reset",()=>{
+    if(calcResult)calcResult.textContent="—";
+    if(calcInterpretation)calcInterpretation.textContent="Enter your cohort counts to calculate the rate.";
+    if(calcFeedback)calcFeedback.textContent="Your calculation stays in this browser; no data is sent.";
+  });
+}
