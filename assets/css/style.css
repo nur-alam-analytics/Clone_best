@@ -167,3 +167,46 @@
 .track-row p{font-size:11px;line-height:1.75;color:#5f685c;margin:6px 0 0}
 .track-card>a{font-size:10px;font-weight:800;margin-top:auto;padding-top:20px;color:#37451d}
 @media(max-width:760px){.track-record{padding:58px 5%}.track-grid{grid-template-columns:1fr}.track-card{min-height:0}.track-card h3{font-size:23px}}
+
+
+/* Professional proof strip — replace generic metric tiles with grounded credentials */
+.proof-strip{
+  display:grid;
+  grid-template-columns:1.12fr repeat(4,minmax(0,1fr));
+  gap:0;
+  padding:34px var(--content-gutter);
+  background:#10140f;
+  color:#f3f5ee;
+  border-top:1px solid #2b3327;
+  border-bottom:1px solid #2b3327;
+}
+.proof-intro,.proof-item{padding:8px clamp(14px,1.8vw,26px);border-right:1px solid #343c30}
+.proof-intro{padding-left:0}
+.proof-item:last-child{border-right:0;padding-right:0}
+.proof-intro>span,.proof-index{display:block;font:8px var(--mono);letter-spacing:.09em;color:#b5c0a8}
+.proof-intro p{font-size:clamp(15px,1.45vw,20px);line-height:1.35;letter-spacing:-.04em;margin:15px 0 0;font-weight:700}
+.proof-item strong{display:block;margin:15px 0 8px;font-size:clamp(14px,1.25vw,17px);letter-spacing:-.035em;color:#c7ff35}
+.proof-item p{max-width:190px;margin:0;color:#b3b9ad;font-size:10px;line-height:1.7}
+@media(max-width:1000px){
+  .proof-strip{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
+  .proof-intro{padding-left:0}
+  .proof-item:nth-child(3){border-right:0}
+  .proof-item:nth-child(4){padding-left:0}
+  .proof-item:last-child{padding-right:14px}
+}
+@media(max-width:760px){
+  .proof-strip{padding:28px 5%;grid-template-columns:1fr 1fr;gap:20px 0}
+  .proof-intro,.proof-item{padding:5px 12px}
+  .proof-intro,.proof-item:nth-child(3){padding-left:0}
+  .proof-item:nth-child(2),.proof-item:nth-child(4){border-right:0}
+  .proof-intro p{font-size:17px}
+  .proof-item strong{font-size:15px}
+  .proof-item p{font-size:10px}
+}
+@media(max-width:420px){
+  .proof-strip{grid-template-columns:1fr;gap:0}
+  .proof-intro,.proof-item,.proof-item:nth-child(3),.proof-item:nth-child(4){padding:15px 0;border-right:0;border-bottom:1px solid #343c30}
+  .proof-item:last-child{border-bottom:0}
+  .proof-intro p{margin-top:9px}
+  .proof-item strong{margin:9px 0 5px}
+}
