@@ -740,3 +740,38 @@ body{background:var(--paper);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){
  .evidence-card,.lab-tab{transition:none}
 }
+
+
+/* Free repeat-purchase rate calculator */
+.rate-calculator{display:grid;grid-template-columns:minmax(240px,.75fr) minmax(0,1.25fr);gap:8%;padding:78px 5.2%;background:#e7a66a;color:#142536}
+.calc-heading>p,.calc-heading>span,.calc-output>span{font:8px/1.7 var(--mono);letter-spacing:.1em}
+.calc-heading>p{color:#31424b;margin:0 0 17px}
+.calc-heading h2{font-size:clamp(37px,4.6vw,61px);line-height:.96;letter-spacing:-.08em;margin:0 0 25px}
+.calc-heading h2 em{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:#fffdf8}
+.calc-heading>span{color:#45565d}
+.calc-workspace{background:#f8f6f0;padding:26px 28px;border-radius:3px 22px 3px 3px;box-shadow:12px 12px 0 rgba(20,37,54,.12)}
+.calc-workspace>p:first-child{font-size:11px;line-height:1.8;color:#59676e;margin:0 0 19px;max-width:700px}
+#repeat-rate-form{display:grid;grid-template-columns:1fr 1fr;gap:8px 13px}
+#repeat-rate-form label{font-size:9px;font-weight:800;color:#142536;display:flex;flex-direction:column;gap:4px}
+#repeat-rate-form label small{font-size:8px;font-weight:400;color:#68767b}
+#repeat-rate-form input{width:100%;min-width:0;border:1px solid #c8c9bf;background:#fffdf8;border-radius:2px;padding:12px 11px;font:12px var(--mono);color:#142536}
+#repeat-rate-form input:focus-visible{outline:2px solid #167d73;outline-offset:2px}
+.calc-actions{grid-column:1/-1;display:flex;gap:9px;margin-top:6px}
+.calc-actions button{border:0;background:#142536;color:#fffdf8;padding:12px 17px;font:9px var(--mono);cursor:pointer}
+.calc-actions button:hover{background:#167d73}
+.calc-actions .calc-reset{background:transparent;color:#142536;border:1px solid #b8bdb4}
+.calc-feedback{grid-column:1/-1;font-size:8px;color:#68767b;margin:0;min-height:14px}
+.calc-output{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:5px 18px;border-top:1px solid #d8d6cc;margin-top:17px;padding-top:16px}
+.calc-output>span{color:#68767b;grid-column:1/-1}
+.calc-output strong{font-size:clamp(36px,5vw,54px);line-height:1;letter-spacing:-.08em;color:#167d73}
+.calc-output p{font-size:10px;line-height:1.7;color:#59676e;margin:0;max-width:390px}
+.calc-caveat{font:8px/1.75 var(--mono);color:#78817f;margin:14px 0 0}
+@media(max-width:760px){
+ .rate-calculator{grid-template-columns:1fr;gap:22px;padding:53px 5%}
+ .calc-heading h2{font-size:44px}
+ .calc-workspace{padding:19px 16px;box-shadow:7px 7px 0 rgba(20,37,54,.12)}
+ #repeat-rate-form{grid-template-columns:1fr}
+ .calc-actions,.calc-feedback{grid-column:1}
+ .calc-output{grid-template-columns:1fr;gap:8px}
+ .calc-output>span{grid-column:1}
+}
