@@ -409,3 +409,58 @@ body{background:var(--paper);color:var(--ink)}
 .site-footer{color:#c0cbd1}
 .site-footer small{border-color:#34495b;color:#91a0aa}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+
+/* Distinctive Nuralam signature — editorial headline, cohort panel and quiet geometry */
+.hero-grid{
+  opacity:1;
+  background:
+    radial-gradient(ellipse at 78% 44%,rgba(69,184,165,.13),transparent 42%),
+    radial-gradient(ellipse at 18% 92%,rgba(231,166,106,.07),transparent 38%),
+    repeating-linear-gradient(135deg,rgba(170,190,198,.035) 0,rgba(170,190,198,.035) 1px,transparent 1px,transparent 34px);
+  mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.8) 58%,transparent 100%);
+}
+.highlight{
+  display:inline;
+  padding:0 .035em .045em;
+  color:#75d2c2;
+  background:linear-gradient(transparent 79%,rgba(69,184,165,.28) 79%,rgba(69,184,165,.28) 94%,transparent 94%);
+  box-shadow:none;
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+}
+.hero-visual{
+  position:relative;
+  padding:20px 20px 15px;
+  border:1px solid #385365;
+  border-radius:15px;
+  background:linear-gradient(145deg,rgba(31,54,72,.92),rgba(17,30,45,.82));
+  box-shadow:0 22px 65px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.045);
+}
+.visual-top{gap:14px;align-items:center;line-height:1.6}
+.visual-top span:first-child{color:#c2d0d2}
+.visual-caption{gap:12px;line-height:1.6}
+.chart-labels{fill:#a5b5bd}
+.chart-annotation{fill:#e8eee9}
+.chart-points circle{stroke:#172638}
+.chart-forecast{stroke:#e7a66a;stroke-width:3.2}
+.forecast-area{opacity:.65}
+.status-dot{box-shadow:0 0 0 4px rgba(69,184,165,.13)}
+.brand-mark{border-radius:9px 9px 9px 3px}
+.button,.nav-cta{border-radius:6px}
+.button-lime,.nav-cta{box-shadow:0 5px 18px rgba(69,184,165,.13)}
+.tool-strip{height:42px;letter-spacing:.09em}
+.service-grid{border-radius:14px;border-color:#c7d0ca}
+.service-card{background:rgba(255,255,255,.22);border-color:#c7d0ca}
+.card-visual{border-radius:11px;background:#172638}
+.work-card{border-radius:13px;background:linear-gradient(145deg,#1a2d40,#142334)}
+.work-art{border-radius:9px}
+.insight-grid>a{border-radius:3px 13px 13px 13px}
+.insight-grid>a:hover{background:#e8eee8}
+.closing-cta{border-radius:3px 22px 22px 22px}
+.founder-stamp{border-radius:3px 12px 12px 12px}
+@media(max-width:680px){
+  .hero-visual{padding:15px 12px 12px;border-radius:11px}
+  .visual-top,.visual-caption{font-size:7px}
+  .hero-grid{mask-image:linear-gradient(180deg,#000 0%,transparent 100%)}
+}
