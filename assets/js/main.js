@@ -25,3 +25,42 @@ document.querySelectorAll(".faq-list details").forEach(item=>{
   updateSymbol();
   item.addEventListener("toggle",updateSymbol);
 });
+
+// Interactive repeat-purchase measurement explorer.
+// Values and interpretations are sourced from the published synthetic portfolio study.
+const labTabs=document.querySelectorAll(".lab-tab");
+const labRate=document.querySelector("#lab-rate");
+const labPeriod=document.querySelector("#lab-period");
+const labLabel=document.querySelector("#lab-label");
+const labCopy=document.querySelector("#lab-copy");
+const labContext=document.querySelector("#lab-context");
+const labViews={
+  "90":{
+    rate:"35.90%",
+    period:"WITHIN 90 DAYS",
+    label:"The early return signal",
+    copy:"About 36 in every 100 eligible customers made another paid purchase within the first 90 days in this synthetic study. This is an early-window view, not a full customer-lifetime measure.",
+    context:"A 90-day window can miss later repeat purchases."
+  },
+  "365":{
+    rate:"80.61%",
+    period:"WITHIN 365 DAYS",
+    label:"The longer return picture",
+    copy:"About 81 in every 100 eligible customers made another paid purchase within 365 days in this synthetic study. The larger figure reflects a longer opportunity to return; it should not be compared with a shorter window as if the time exposure were equal.",
+    context:"Always compare like-for-like observation windows and eligible customer cohorts."
+  }
+};
+labTabs.forEach(tab=>tab.addEventListener("click",()=>{
+  const view=labViews[tab.dataset.window];
+  if(!view)return;
+  labTabs.forEach(item=>{
+    const active=item===tab;
+    item.classList.toggle("is-active",active);
+    item.setAttribute("aria-pressed",String(active));
+  });
+  if(labRate)labRate.textContent=view.rate;
+  if(labPeriod)labPeriod.textContent=view.period;
+  if(labLabel)labLabel.textContent=view.label;
+  if(labCopy)labCopy.textContent=view.copy;
+  if(labContext)labContext.textContent=view.context;
+}));
