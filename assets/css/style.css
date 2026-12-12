@@ -1376,3 +1376,171 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
 @media(max-width:680px){
  .hero-observatory{box-shadow:6px 6px 0 var(--signal-lime)}
 }
+
+
+/* TYPOGRAPHY + INTERACTION PASS 05
+   Clearer reading scale, stronger FAQ affordance, and consistent micro-interactions. */
+:root{
+ --type-body:16px;
+ --type-small:13px;
+ --type-label:11px;
+ --ease-ui:cubic-bezier(.2,.75,.25,1);
+}
+html{scroll-behavior:smooth}
+body{font-size:var(--type-body);line-height:1.7;-webkit-font-smoothing:antialiased}
+p{ text-wrap:pretty }
+.main-nav>a:not(.nav-cta){font-size:12px;font-weight:600;letter-spacing:-.01em}
+.nav-cta{font-size:12px;font-weight:700;padding:13px 17px}
+.hero-ledger .eyebrow{font-size:10px;letter-spacing:.13em}
+.hero-index{font-size:10px;letter-spacing:.14em}
+.hero-ledger .hero-copy{font-size:clamp(16px,1.22vw,18px);line-height:1.8}
+.hero-note{font-size:12px;line-height:1.6}
+.hero-ledger-bottom span{font-size:10px}
+.hero-ledger-bottom b{font-size:13px}
+.section-kicker,.evidence-overline,.card-index,.proof-index,
+.lab-kicker,.calc-heading>p,.calc-heading>span,.observatory-top,
+.observatory-kicker,.observatory-disclosure,.evidence-card-top,
+.evidence-context>b,.lab-tag,.lab-result .lab-period{
+ font-size:10px;
+}
+.section-heading h2,.evidence-board-head h2,.faq-heading h2,
+.insights-heading h2,.about-copy h2{
+ font-size:clamp(46px,5.1vw,70px);
+ line-height:.99;
+}
+.section-heading>p,.evidence-board-head>p,.lab-intro,
+.service-card>p,.work-card>p,.about-copy>p,
+.insights-heading>p,.faq-heading>p{
+ font-size:16px;line-height:1.8;
+}
+.evidence-card h3,.service-card h3,.work-card h3,
+.process h3,.cta-review-item h3{font-size:21px;line-height:1.2}
+.evidence-card>p,.evidence-context span,.service-card li,
+.work-card .work-description,.process p,.insight-grid>a p{
+ font-size:14px;line-height:1.75;
+}
+.evidence-number{font-size:clamp(48px,5.4vw,72px)}
+.button,.hero-actions a,.calc-actions button,.lab-tab,.case-lab-tab{
+ transition:transform .24s var(--ease-ui),background-color .24s ease,
+ color .24s ease,border-color .24s ease,box-shadow .24s var(--ease-ui);
+}
+.button,.calc-actions button{font-size:14px;font-weight:700}
+.text-link,.evidence-link,.case-panel-bottom a,.lab-foot a{font-size:13px;font-weight:650}
+.evidence-card,.work-card,.service-card,.insight-grid>a,
+.case-lab-panel,.faq details,.portrait-placeholder{
+ transition:transform .28s var(--ease-ui),box-shadow .28s var(--ease-ui),
+ border-color .24s ease,background-color .24s ease;
+}
+.main-nav>a:not(.nav-cta),.site-footer a,.text-link,
+.evidence-link,.lab-foot a,.case-panel-bottom a{
+ transition:color .2s ease,text-decoration-color .2s ease,transform .2s var(--ease-ui);
+}
+.main-nav>a:not(.nav-cta):hover{color:var(--signal-lime);text-decoration:underline;text-underline-offset:6px}
+.site-footer a:hover,.text-link:hover,.evidence-link:hover,.lab-foot a:hover,
+.case-panel-bottom a:hover{color:var(--signal-coral);text-decoration:underline;text-underline-offset:4px}
+.button:hover,.calc-actions button:hover,.lab-tab:hover,.case-lab-tab:hover{
+ transform:translateY(-3px);
+}
+.button:active,.calc-actions button:active,.lab-tab:active,.case-lab-tab:active{
+ transform:translateY(-1px) scale(.985);
+}
+.service-card:hover{transform:translateY(-5px);box-shadow:0 15px 32px rgba(17,24,39,.09)}
+.work-card:hover{transform:translateY(-6px);box-shadow:0 20px 42px rgba(0,0,0,.22)}
+.insight-grid>a:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(17,24,39,.09)}
+.evidence-card:hover{transform:translateY(-6px);box-shadow:8px 10px 0 rgba(64,88,214,.14)}
+.lab-tab,.case-lab-tab{cursor:pointer}
+input:hover{border-color:var(--signal-blue)}
+input:focus-visible{border-color:var(--signal-blue);box-shadow:0 0 0 4px rgba(64,88,214,.12)}
+/* FAQ: large hit area, obvious plus control, readable answers and open-state cue. */
+.faq-heading{margin-bottom:30px}
+.faq-heading>p{max-width:520px}
+.faq-list{display:grid;gap:0;border-top:1px solid #bfc3b7}
+.faq-list details{
+ position:relative;
+ border:0!important;
+ border-bottom:1px solid #bfc3b7!important;
+ border-radius:0!important;
+ background:transparent!important;
+ padding:0 2px;
+}
+.faq-list summary{
+ position:relative;
+ display:flex;align-items:center;justify-content:space-between;gap:24px;
+ min-height:76px;
+ padding:22px 8px!important;
+ color:var(--ink);
+ font-family:"Space Grotesk","Manrope",sans-serif;
+ font-size:clamp(16px,1.5vw,19px)!important;
+ font-weight:600;line-height:1.4;
+ letter-spacing:-.025em;
+ cursor:pointer;list-style:none;
+ transition:color .2s ease,padding .25s var(--ease-ui);
+}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::marker{content:""}
+.faq-list summary>span{
+ flex:none;width:34px;height:34px;display:grid;place-items:center;
+ border:1px solid #aeb5bd;background:var(--signal-white);
+ color:var(--signal-blue);font-size:21px;font-weight:400;line-height:1;
+ transition:transform .3s var(--ease-ui),background .2s ease,
+ color .2s ease,border-color .2s ease;
+}
+.faq-list details[open] summary{color:var(--signal-blue);padding-left:14px!important}
+.faq-list details[open] summary>span{
+ transform:rotate(45deg);background:var(--signal-blue);
+ color:#fff;border-color:var(--signal-blue);
+}
+.faq-list details>p{
+ max-width:780px;margin:0!important;
+ padding:0 62px 25px 14px!important;
+ color:#4c5664;font-size:15px!important;line-height:1.85!important;
+}
+.faq-list details:hover summary{color:var(--signal-blue)}
+.faq-list details:hover summary>span{border-color:var(--signal-blue);background:#e7e9f5}
+.faq-list details[open]:hover summary>span{background:var(--signal-blue);color:white}
+.faq-list summary:focus-visible{
+ outline:3px solid var(--signal-coral);outline-offset:3px;
+}
+.faq-list details[open]{box-shadow:inset 3px 0 0 var(--signal-blue)}
+/* Small metadata remains deliberately compact; primary reading text does not. */
+.observatory-insight p{font-size:12px;line-height:1.75}
+.observatory-baseline b{font-size:11px}
+.observatory-baseline a{font-size:10px}
+.lab-rate strong{font-size:clamp(48px,6vw,72px)}
+.lab-explanation p{font-size:15px;line-height:1.8}
+.calc-workspace>p,.calc-workspace label{font-size:15px;line-height:1.7}
+.calc-workspace label small,.calc-feedback,.calc-caveat{font-size:12px;line-height:1.7}
+.calc-output>span{font-size:10px}
+.calc-output p{font-size:14px;line-height:1.7}
+@media(max-width:900px){
+ .main-nav>a:not(.nav-cta){font-size:14px}
+ .section-heading h2,.evidence-board-head h2,.faq-heading h2,
+ .insights-heading h2,.about-copy h2{font-size:clamp(42px,7vw,60px)}
+ .faq-list summary{min-height:70px}
+}
+@media(max-width:680px){
+ body{font-size:15px}
+ .hero-ledger .hero-copy{font-size:16px}
+ .section-heading h2,.evidence-board-head h2,.faq-heading h2,
+ .insights-heading h2,.about-copy h2{font-size:clamp(39px,10vw,52px)}
+ .section-heading>p,.evidence-board-head>p,.lab-intro,
+ .service-card>p,.work-card>p,.about-copy>p,.faq-heading>p{font-size:15px}
+ .evidence-card h3,.service-card h3,.work-card h3{font-size:19px}
+ .faq-list summary{font-size:16px!important;min-height:68px;padding:18px 5px!important;gap:14px}
+ .faq-list summary>span{width:30px;height:30px;font-size:19px}
+ .faq-list details>p{font-size:14px!important;padding:0 42px 22px 10px!important}
+}
+@media(hover:none){
+ .evidence-card:hover,.work-card:hover,.service-card:hover,.insight-grid>a:hover{
+  transform:none;box-shadow:none;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .button,.hero-actions a,.calc-actions button,.lab-tab,.case-lab-tab,
+ .evidence-card,.work-card,.service-card,.insight-grid>a,.faq details,
+ .faq-list summary,.faq-list summary>span,.main-nav>a:not(.nav-cta),
+ .site-footer a,.text-link,.evidence-link,.lab-foot a,.case-panel-bottom a{
+  transition:none!important;
+ }
+}
