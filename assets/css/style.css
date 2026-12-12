@@ -1060,7 +1060,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .ring-graphic circle{fill:none;stroke-width:7}
 .ring-track{stroke:rgba(205,223,215,.14)}
 .ring-value{stroke:#75d2c2;stroke-linecap:round;stroke-dasharray:270.18;stroke-dashoffset:173.12;animation:ring-reveal 1.25s cubic-bezier(.2,.7,.2,1) both}
-.ring-365 .ring-value{stroke:#e7ad7c;stroke-dashoffset:52.31;animation-delay:.16s}
+.ring-365 .ring-value{stroke:#e7ad7c;stroke-dashoffset:52.31;animation:ring-reveal-365 1.25s cubic-bezier(.2,.7,.2,1) .16s both}
+@keyframes ring-reveal-365{from{stroke-dashoffset:270.18}to{stroke-dashoffset:52.31}}
 .ring-graphic>span{position:absolute;inset:0;display:grid;place-items:center;font:9px var(--mono);letter-spacing:.03em;color:#d4e2dc}
 .observatory-value{display:flex;flex-direction:column;gap:7px;min-width:0}
 .observatory-value strong{font-size:clamp(23px,3vw,37px);line-height:.95;letter-spacing:-.075em;color:#f7f4ed;white-space:nowrap}
