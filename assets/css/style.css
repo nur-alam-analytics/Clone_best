@@ -695,3 +695,48 @@ body{background:var(--paper);color:var(--ink)}
  .evidence-card-top{font-size:7px}
  .evidence-context{grid-template-columns:86px 1fr;gap:9px}
 }
+
+
+/* Interactive measurement lab — original Nuralam Analytics feature */
+.measurement-lab{display:grid;grid-template-columns:minmax(170px,.34fr) minmax(0,1fr);background:#142536;color:#f3f0e8;padding:75px 5.2%;gap:7%;position:relative;overflow:hidden}
+.measurement-lab:after{content:"";position:absolute;right:-130px;bottom:-300px;width:560px;height:560px;border:1px solid rgba(117,210,194,.15);border-radius:50%;box-shadow:0 0 0 45px rgba(117,210,194,.035),0 0 0 90px rgba(117,210,194,.025);pointer-events:none}
+.lab-aside{display:flex;flex-direction:column;justify-content:space-between;min-height:330px;border-right:1px solid #405260;padding-right:22px;position:relative;z-index:1}
+.lab-kicker,.lab-source,.lab-index,.lab-heading>div>p,.lab-tag,.lab-period,.lab-rate span,.lab-foot{font:8px/1.7 var(--mono);letter-spacing:.09em}
+.lab-kicker{color:#75d2c2}
+.lab-index{font-size:clamp(20px,2.5vw,34px);line-height:1.05;color:#f3f0e8;letter-spacing:-.06em}
+.lab-source{color:#9fb0b5;font-size:7px}
+.lab-main{max-width:900px;position:relative;z-index:1}
+.lab-heading{display:flex;justify-content:space-between;gap:18px;align-items:start}
+.lab-heading>div>p{color:#e7a66a;margin:0 0 13px}
+.lab-heading h2{font-size:clamp(34px,4.5vw,58px);line-height:.99;letter-spacing:-.075em;margin:0;color:#f3f0e8}
+.lab-heading h2 em{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:#75d2c2}
+.lab-tag{border:1px solid #405260;color:#9fb0b5;padding:7px 9px;white-space:nowrap}
+.lab-intro{max-width:680px;color:#c2ceca;font-size:11px;line-height:1.85;margin:21px 0 19px}
+.lab-controls{display:flex;gap:7px;margin-bottom:13px}
+.lab-tab{appearance:none;border:1px solid #50616b;background:transparent;color:#d5dfda;padding:10px 17px;font:9px var(--mono);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.lab-tab:hover{border-color:#75d2c2}
+.lab-tab.is-active{background:#75d2c2;border-color:#75d2c2;color:#142536}
+.lab-tab:focus-visible{outline:2px solid #e7a66a;outline-offset:3px}
+.lab-result{display:grid;grid-template-columns:minmax(170px,.42fr) 1fr;gap:25px;align-items:center;padding:22px 23px;background:#1b3041;border:1px solid #405260;border-radius:2px 18px 2px 2px;min-height:140px}
+.lab-rate{display:flex;flex-direction:column;gap:9px}
+.lab-rate strong{font-size:clamp(43px,6vw,70px);letter-spacing:-.085em;line-height:.9;color:#75d2c2;font-weight:700}
+.lab-rate span{color:#a9bbc0}
+.lab-explanation{border-left:1px solid #50616b;padding-left:22px}
+.lab-explanation b{font-size:14px;color:#f3f0e8}
+.lab-explanation p{font-size:10px;line-height:1.8;color:#c2ceca;margin:8px 0 0}
+.lab-foot{display:flex;justify-content:space-between;gap:20px;align-items:center;color:#a9bbc0;margin-top:15px;letter-spacing:.02em}
+.lab-foot a{color:#e7a66a;font-size:8px}
+.lab-foot a:hover{color:#fff}
+@media(max-width:760px){
+ .measurement-lab{grid-template-columns:1fr;padding:53px 5%;gap:24px}
+ .lab-aside{min-height:0;border-right:0;border-bottom:1px solid #405260;padding:0 0 15px;gap:12px}
+ .lab-index{font-size:24px}
+ .lab-source{font-size:7px}
+ .lab-heading{flex-direction:column;gap:13px}
+ .lab-result{grid-template-columns:1fr;gap:15px;padding:19px}
+ .lab-explanation{border-left:0;border-top:1px solid #50616b;padding:13px 0 0}
+ .lab-foot{align-items:flex-start;flex-direction:column;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .evidence-card,.lab-tab{transition:none}
+}
