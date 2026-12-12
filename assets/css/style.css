@@ -131,3 +131,26 @@
   .site-footer>span{text-align:left}
   .site-footer>div{flex-wrap:wrap;gap:16px}
 }
+
+/* Founder portrait — use the existing professional photograph */
+.portrait-placeholder{
+  height:clamp(360px,42vw,520px);
+  background:#dfe4da;
+  border-radius:8px;
+  overflow:hidden;
+  position:relative;
+}
+.portrait-placeholder:before,.portrait-placeholder:after{display:none}
+.portrait-placeholder img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 24%;
+}
+@media(max-width:760px){
+  .portrait-placeholder{height:min(88vw,480px)}
+}
+@media(max-width:420px){
+  .portrait-placeholder{height:112vw;max-height:440px}
+}
