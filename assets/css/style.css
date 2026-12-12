@@ -464,3 +464,122 @@ body{background:var(--paper);color:var(--ink)}
   .visual-top,.visual-caption{font-size:7px}
   .hero-grid{mask-image:linear-gradient(180deg,#000 0%,transparent 100%)}
 }
+
+
+/* Major identity shift: ivory editorial hero, offset insight panel, customer journey rail */
+.hero-editorial{
+  --hero-ink:#142536;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:0;
+  padding:clamp(58px,7vw,104px) var(--content-gutter) 0;
+  background:#f3f0e8;
+  color:var(--hero-ink);
+}
+.hero-editorial:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:min(48vw,690px);
+  aspect-ratio:1;
+  right:-12vw;
+  top:-28vw;
+  border:1px solid rgba(20,37,54,.10);
+  border-radius:50%;
+  box-shadow:0 0 0 48px rgba(20,37,54,.025),0 0 0 96px rgba(20,37,54,.02),0 0 0 144px rgba(20,37,54,.015);
+}
+.hero-editorial .hero-grid{display:none}
+.hero-editorial .eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 13px;
+  margin:0 0 34px;
+  border:1px solid #cbd3cc;
+  border-radius:2px 18px 18px 18px;
+  color:#52636b;
+  background:rgba(255,255,255,.38);
+  font-size:9px;
+  letter-spacing:.09em;
+}
+.hero-editorial .eyebrow i{color:#9aa9a5;padding:0 2px}
+.hero-editorial .status-dot{background:#258f82;box-shadow:0 0 0 4px rgba(69,184,165,.16)}
+.hero-editorial .hero-main{
+  grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);
+  gap:clamp(35px,7vw,108px);
+  align-items:center;
+}
+.hero-editorial h1{
+  max-width:720px;
+  color:#142536;
+  font-size:clamp(55px,6.4vw,94px);
+  line-height:.99;
+  letter-spacing:-.078em;
+  font-weight:760;
+  margin:0 0 25px;
+}
+.hero-editorial .highlight{
+  color:#167d73;
+  background:none;
+  box-shadow:none;
+  text-decoration:underline;
+  text-decoration-color:#e7a66a;
+  text-decoration-thickness:8px;
+  text-underline-offset:5px;
+  text-decoration-skip-ink:none;
+}
+.hero-editorial .hero-copy{color:#52616a;max-width:520px;font-size:clamp(14px,1.05vw,16px);line-height:1.85}
+.hero-editorial .hero-note{color:#7d898b}
+.hero-editorial .light-link{color:#203748}
+.hero-editorial .button-lime{background:#167d73;color:#fff;box-shadow:0 8px 22px rgba(22,125,115,.16)}
+.hero-editorial .button-lime:hover{background:#116b63}
+.hero-editorial .hero-visual{
+  border:0;
+  border-radius:4px 24px 4px 24px;
+  padding:23px 23px 17px;
+  background:#142536;
+  color:#f3f0e8;
+  box-shadow:0 24px 65px rgba(20,37,54,.16);
+  transform:translateY(15px);
+}
+.hero-editorial .visual-top{color:#a9bbc0;font-size:8px;letter-spacing:.09em}
+.hero-editorial .visual-top span:first-child{color:#d7e0dc}
+.hero-editorial .lime-text{color:#75d2c2!important}
+.hero-editorial .chart-grid path{stroke:#344958}
+.hero-editorial .chart-labels{fill:#9aadb4}
+.hero-editorial .chart-observed{stroke:#75d2c2}
+.hero-editorial .chart-forecast{stroke:#e7a66a}
+.hero-editorial .chart-points circle{fill:#75d2c2;stroke:#142536}
+.hero-editorial .chart-annotation{fill:#f3f0e8}
+.hero-editorial .visual-caption{color:#a9bbc0}
+.hero-editorial .hero-bottom{
+  margin-top:clamp(48px,7vw,88px);
+  padding:19px 0 21px;
+  border-top:1px solid #cbd3cc;
+  color:#52636b;
+  letter-spacing:.1em;
+}
+.hero-editorial .hero-bottom span{position:relative}
+.hero-editorial .hero-bottom span:not(:last-child):after{
+  content:"";
+  position:absolute;
+  width:4px;height:4px;border-radius:50%;
+  background:#e7a66a;right:-20px;top:50%;
+}
+.tool-strip{background:#142536;color:#dce7e2;border-top:1px solid #304655}
+.tool-strip b{color:#75d2c2}
+@media(max-width:900px){
+  .hero-editorial .hero-main{grid-template-columns:1fr;gap:38px}
+  .hero-editorial .hero-visual{transform:none;max-width:760px}
+  .hero-editorial h1{font-size:clamp(54px,8.5vw,82px)}
+}
+@media(max-width:680px){
+  .hero-editorial{padding:42px 5% 0}
+  .hero-editorial .eyebrow{font-size:7px;margin-bottom:25px}
+  .hero-editorial h1{font-size:clamp(46px,12vw,66px);line-height:1}
+  .hero-editorial .hero-copy{font-size:12px}
+  .hero-editorial .hero-visual{padding:15px 12px 12px;border-radius:3px 16px 3px 16px}
+  .hero-editorial .hero-bottom{margin-top:35px;gap:12px;overflow:hidden}
+  .hero-editorial .hero-bottom span:not(:last-child):after{display:none}
+}
