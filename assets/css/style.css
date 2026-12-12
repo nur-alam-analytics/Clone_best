@@ -1254,3 +1254,125 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 @media(prefers-reduced-motion:reduce){
  .evidence-card,.work-card,.insight-grid>a,.nav-cta,.button-lime{transition:none}
 }
+
+
+/* COLOR SYSTEM 04 — unified palette across every section and data illustration.
+   Blue = analytical signal; lime = action/highlight; coral = rare secondary signal. */
+:root{
+ --ink:#111827;
+ --ink-deep:#080e19;
+ --paper:#f1f0e5;
+ --paper-bright:#fbfaf3;
+ --teal:#4058d6;
+ --teal-light:#d9ef68;
+ --copper:#f0785e;
+ --line:#c9cbbd;
+ --muted:#5f6874;
+ --signal-blue:#4058d6;
+ --signal-lime:#d9ef68;
+ --signal-coral:#f0785e;
+ --signal-navy:#080e19;
+ --signal-paper:#f1f0e5;
+ --signal-white:#fbfaf3;
+}
+html{background:var(--signal-paper)}
+body{background:var(--signal-paper);color:var(--ink)}
+.site-header,.site-footer{background:var(--signal-navy)}
+/* One consistent light surface family */
+.hero-ledger,.evidence-board,.services,.track-record,.process,.insights,.faq,.about{
+ color:var(--ink);
+}
+.hero-ledger{
+ background:
+  radial-gradient(ellipse at 88% 14%,rgba(64,88,214,.09),transparent 30%),
+  linear-gradient(120deg,#f5f4eb 0%,#f1f0e5 62%,#e9ecdf 100%);
+}
+.rate-calculator,.case-laboratory{background:#e8eaf4}
+.calc-workspace,.evidence-card,.insight-grid>a,.faq details[open]{background:var(--signal-white)}
+.evidence-card-feature,.service-card:hover{background:#e7e9f5}
+.service-grid{background:var(--signal-white);border-color:#c9cbbd}
+.service-card{color:var(--ink)}
+.service-card h3,.evidence-card h3,.section-heading h2,.about-copy h2,.faq-heading h2{color:var(--ink)}
+/* Primary blue is used for analytical emphasis, not every decoration */
+.evidence-overline,.section-kicker,.card-index,.case-panel-result strong,
+.calc-output strong,.evidence-number{color:var(--signal-blue)}
+.hero-ledger h1 em,.section-heading .underline-lime{color:var(--signal-blue)}
+.text-link.light-link:hover,.evidence-link:hover,.observatory-baseline a:hover{color:var(--signal-coral)}
+/* Lime is reserved for high-value actions and active states */
+.nav-cta,.button-lime,.closing-cta .button{
+ background:var(--signal-lime);color:var(--signal-navy);
+}
+.nav-cta:hover,.button-lime:hover{background:#e7f6a0;color:var(--signal-navy)}
+.lab-tab.is-active,.case-lab-tab.is-active{background:var(--signal-lime);border-color:var(--signal-lime);color:var(--signal-navy)}
+.lab-rate strong,.lab-kicker,.lab-index{color:var(--signal-lime)}
+.proof-intro span,.proof-index{color:var(--signal-lime)}
+.founder-stamp{background:var(--signal-navy);color:var(--signal-lime)}
+/* Coral is a controlled signal, not a competing brand colour */
+.hero-index{border-left-color:var(--signal-coral);color:var(--signal-lime)}
+.observatory-kicker,.observatory-baseline a,.insight-mark{color:var(--signal-coral)}
+.observatory-value strong small{color:var(--signal-lime)}
+.observatory-metric-long .observatory-value strong small{color:var(--signal-coral)}
+/* Bring legacy portfolio charts into the same blue / lime / coral language */
+.work-art{background-color:#111d32}
+.work-art>span:first-child{color:#c5d0e8}
+.work-art .art-note,.viz-label{color:#aab7d0}
+.viz-grid path{stroke:rgba(222,229,244,.16)}
+.cohort-matrix rect,.value-bars rect{fill:var(--signal-blue);stroke:#111d32}
+.cohort-matrix rect:nth-child(3n),.value-bars rect:nth-child(2n){fill:var(--signal-lime)}
+.cohort-matrix rect:nth-child(4n){opacity:.55}
+.work-line,.sales-line{stroke:var(--signal-lime)}
+.work-fill,.sales-area{fill:var(--signal-blue)}
+.viz-point,.viz-points circle,.value-curve~.viz-points circle{fill:var(--signal-coral);stroke:#111d32}
+.value-curve,.work-dash{stroke:var(--signal-coral)}
+.art-model,.art-retention,.art-forecast,.art-sales{
+ background:radial-gradient(ellipse at 75% 15%,#27345f,#111d32 72%);
+}
+.service-card .card-visual{background:linear-gradient(140deg,#182448,#0b1425)}
+.service-card .mini-chart svg text,.service-card .mini-network svg text{fill:#bdc8e1}
+.service-card .mini-line,.service-card .network-line{stroke:var(--signal-lime)}
+.service-card .mini-area{fill:var(--signal-blue)}
+.service-card .mini-accent{fill:var(--signal-coral)!important}
+.service-card .mini-network circle{fill:#182448;stroke:var(--signal-lime)}
+.service-card .mini-network circle:nth-of-type(3){fill:var(--signal-coral);stroke:#ffd0c5}
+.service-card .dash-row i{background:var(--signal-lime)}
+.service-card .dash-bars b{background:linear-gradient(0deg,#3346a8,var(--signal-lime))}
+.service-card .dash-foot{color:#bdc8e1}
+/* Consistent borders, shadows and focus treatment */
+.evidence-card,.case-lab-panel,.calc-workspace,.service-grid,.insight-grid>a,.faq details{
+ border-color:#c9cbbd;
+}
+.evidence-card:hover,.insight-grid>a:hover{border-color:var(--signal-blue)}
+.work-card:hover{border-color:var(--signal-lime)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
+ outline-color:var(--signal-coral);
+}
+.site-footer{border-top:4px solid var(--signal-blue)}
+.closing-cta{background:var(--signal-lime);color:var(--signal-navy)}
+/* Dark analytical panels share the same ink base and restrained blue glow */
+.measurement-lab,.work{
+ background:
+  radial-gradient(ellipse at 88% 8%,rgba(64,88,214,.23),transparent 34%),
+  linear-gradient(125deg,#080e19,#111d32 72%,#172344);
+}
+.hero-observatory{
+ background:
+  radial-gradient(ellipse at 82% 8%,rgba(64,88,214,.2),transparent 42%),
+  #0b1425;
+ border-color:rgba(64,88,214,.72);
+ box-shadow:12px 12px 0 var(--signal-lime),0 28px 65px rgba(8,14,25,.2);
+}
+.hero-observatory:after{background:linear-gradient(90deg,var(--signal-lime) 0 58%,var(--signal-blue) 58% 84%,var(--signal-coral) 84%)}
+.ring-value{stroke:var(--signal-lime)}
+.ring-365 .ring-value{stroke:var(--signal-coral)}
+.observatory-heading h2 em{color:var(--signal-lime)}
+.observatory-top i{background:var(--signal-lime)}
+.observatory-insight b,.observatory-baseline span{color:var(--signal-lime)}
+.observatory-stamp{border-color:rgba(217,239,104,.48);color:var(--signal-lime)}
+/* Keep subtle decorative shadows neutral rather than introducing new hues */
+.hero-observatory,.calc-workspace,.case-lab-panel,.portrait-placeholder{--shadow-accent:rgba(17,24,39,.12)}
+@media(max-width:900px){
+ .hero-observatory{box-shadow:9px 9px 0 var(--signal-lime),0 22px 48px rgba(8,14,25,.16)}
+}
+@media(max-width:680px){
+ .hero-observatory{box-shadow:6px 6px 0 var(--signal-lime)}
+}
